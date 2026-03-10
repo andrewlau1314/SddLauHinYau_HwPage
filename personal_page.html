@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lau Hin Yau — E-Portfolio</title>
+    <style>
+        :root{
+            /* restrained IT palette */
+            --accent:#0a74ff;        /* single blue accent */
+            --accent-dark:#06283a;   /* deep navy for headers/nav */
+            --muted:#556670;        /* subdued text */
+            --bg:#f6f8fb;           /* light neutral background */
+            --container:1100px;
+            --nav-bg: linear-gradient(90deg,var(--accent-dark), #08324a);
+        }
+        *{box-sizing:border-box}
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: #0f1720;
+            line-height:1.5;
+            padding-bottom:80px; /* room for footer */
+        }
+        .site-wrap{max-width:var(--container);margin:0 auto}
+        header{background:var(--nav-bg);border-bottom:1px solid rgba(255,255,255,0.04);position:sticky;top:0;z-index:20;color:white}
+        .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+        .brand{display:flex;align-items:center;gap:12px}
+        .brand .logo{width:46px;height:46px;border-radius:6px;background:var(--accent-dark);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;font-family:monospace;font-size:16px}
+        nav ul{list-style:none;margin:0;padding:0;display:flex;gap:10px;align-items:center}
+        nav a{display:inline-block;padding:8px 12px;color:rgba(255,255,255,0.92);text-decoration:none;border-radius:6px;font-weight:600;letter-spacing:0.2px;transition:background 160ms ease,transform 160ms ease}
+        nav a:hover, nav a:focus{transform:translateY(-2px);background:rgba(255,255,255,0.03)}
+        nav a.active{background:rgba(255,255,255,0.05);color:white}
+
+        main{padding:24px 20px}
+        section{background:#ffffff;margin:14px 0;padding:20px;border-radius:8px;box-shadow:0 6px 18px rgba(10,30,50,0.04);border-left:4px solid var(--accent)}
+        h1,h2{margin:0 0 12px;color:var(--accent-dark);font-weight:700}
+        .intro{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+        .intro .portrait{width:130px;height:130px;border-radius:8px;background:linear-gradient(135deg,var(--accent-dark), #08455f);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:18px;font-weight:700;font-family:monospace}
+        .muted{color:var(--muted)}
+
+        /* Gallery */
+        .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px}
+        .gallery figure{margin:0;background:#fbfcff;border-radius:8px;overflow:hidden;border:1px solid rgba(6,40,60,0.04);transition:transform 180ms ease,box-shadow 180ms ease}
+        .gallery figure:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(6,40,60,0.06)}
+        .gallery svg{display:block;width:100%;height:110px}
+        .gallery figcaption{padding:8px 10px;font-size:13px;color:var(--muted);background:transparent}
+
+        /* Responsive grid for two-column areas */
+        .two-col{display:grid;grid-template-columns:1fr 300px;gap:16px}
+        @media (max-width:900px){.two-col{grid-template-columns:1fr}}
+
+        footer{background:var(--accent-dark);color:white;text-align:center;padding:12px 10px;position:fixed;left:0;right:0;bottom:0}
+        .small{font-size:13px;color:var(--muted)}
+
+        /* Submission box */
+        .submission{background:#f8fbfd;border:1px solid rgba(6,40,60,0.03);padding:12px;border-radius:8px}
+        a.external{color:var(--accent);font-weight:600}
+
+        /* Accessibility focus */
+        a:focus{outline:3px solid rgba(10,116,255,0.14);outline-offset:2px}
+
+        /* code-like accents */
+        code, kbd, pre {font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace; background:#f4f6f8;padding:2px 6px;border-radius:4px;color:#062d3a}
+
+        /* Life-learning skills list */
+        .skills {margin-top:8px}
+        .skills h3 {margin-top:6px;margin-bottom:6px;color:var(--accent-dark)}
+        .skill-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:10px}
+        .skill-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px;background:#fbfdff;border:1px solid rgba(6,40,60,0.03)}
+        .skill-meta{flex:1}
+        .skill-name{font-weight:700;color:var(--accent-dark);margin-bottom:4px}
+        .skill-desc{font-size:13px;color:var(--muted)}
+        .skill-bar{width:140px;height:10px;background:#e9f2ff;border-radius:999px;overflow:hidden;border:1px solid rgba(6,40,60,0.02)}
+        .skill-fill{height:100%;background:linear-gradient(90deg,var(--accent),#4aa3ff);width:0%;transition:width 900ms cubic-bezier(.2,.9,.2,1)}
+        @media (max-width:700px){.skill-item{flex-direction:column;align-items:stretch}.skill-bar{width:100%}}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="site-wrap header-inner">
+            <div class="brand">
+                <div class="logo">LY</div>
+                <div>
+                    <div style="font-weight:700">Lau Hin Yau</div>
+                    <div style="font-size:13px;color:var(--muted)">Higher Diploma in Software Engineering — HKIIT (Tsing Yi)</div>
+                </div>
+            </div>
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="#home" class="nav-link active" data-target="home">Home</a></li>
+                    <li><a href="#about" class="nav-link" data-target="about">About Me</a></li>
+                    <li><a href="#career" class="nav-link" data-target="career">Career Goal and Plan</a></li>
+                    <li><a href="#life-learning" class="nav-link" data-target="life-learning">Life Learning (Reflective or self-directed lifelong) Experiences</a></li>
+                    <li><a href="#contact" class="nav-link" data-target="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-wrap">
+        <section id="home">
+            <div class="intro">
+                <div class="portrait" aria-hidden="true">LH</div>
+                <div>
+                    <h1>Welcome — Lau Hin Yau</h1>
+                    <p class="muted">This is my preparatory e-portfolio for SDD4007. Browse the pages using the menu to see my About, Career Plan, Life Learning experiences and Contact information.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="two-col">
+                <div>
+                    <p>I am <strong>Lau Hin Yau (Andrew)</strong>, currently studying for a Higher Diploma in Software Engineering at the Hong Kong Institute of Information Technology (Tsing Yi). My key interests are database design and system architecture. I enjoy designing systems end-to-end and applying analytical problem-solving to complete projects on time.</p>
+
+                    <h3>Skills & Interests</h3>
+                    <ul>
+                        <li>Database design and normalization</li>
+                        <li>System architecture and UML modelling</li>
+                        <li>Backend development and basic frontend skills</li>
+                        <li>Team collaboration and project management</li>
+                    </ul>
+                </div>
+                <aside>
+                    <h3>Quick Info</h3>
+                    <p class="muted">Higher Diploma — Software Engineering<br>HKIIT (Tsing Yi)</p>
+                    <p class="muted">Available for internships and project collaborations.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="career">
+            <h2>Career Goal and Plan</h2>
+            <p>My immediate career goal is to become a software engineer working on systems design and database-driven applications. I plan to:</p>
+            <ol>
+                <li>Strengthen foundational knowledge in algorithms, data structures and database systems.</li>
+                <li>Build practical projects that demonstrate system architecture and data modelling.</li>
+                <li>Seek internship opportunities to gain workplace experience.</li>
+            </ol>
+
+            <h3>Sample Plan (6 months)</h3>
+            <ul>
+                <li>Complete two small projects: a simple CRUD web app + a database design case study.</li>
+                <li>Complete an online course on relational databases and SQL.</li>
+                <li>Prepare a portfolio and CV for internship applications.</li>
+            </ul>
+        </section>
+
+        <section id="life-learning">
+            <h2>Life Learning (Reflective or self-directed lifelong) Experiences</h2>
+
+
+           <div class="skills" aria-label="List of technologies I have learned">
+                <h3>Technologies I have learned</h3>
+                <p class="muted">I have completed self-directed learning and small projects in the following languages and technologies. Below each item is a short description of what I learned.</p>
+
+              <ul class="skill-list">
+                   <li class="skill-item">
+                       <div class="skill-meta">
+                           <div class="skill-name">Java</div>
+                           <div class="skill-desc">Object-oriented programming, classes and inheritance, collections, basic data structures, and small console/GUI projects (e.g. simple management systems).</div>
+                       </div>
+                       <div class="skill-bar" aria-hidden="true"><div class="skill-fill" data-fill="80"></div></div>
+                   </li>
+
+                   <li class="skill-item">
+                       <div class="skill-meta">
+                           <div class="skill-name">C#</div>
+                           <div class="skill-desc">Fundamentals of .NET, console and Windows Forms apps, basic LINQ and object-oriented design for desktop and backend tasks.</div>
+                       </div>
+                       <div class="skill-bar" aria-hidden="true"><div class="skill-fill" data-fill="70"></div></div>
+                   </li>
+
+                    <li class="skill-item">
+                        <div class="skill-meta">
+                           <div class="skill-name">SQL & Database Design</div>
+                            <div class="skill-desc">Relational schema design and normalization, writing SELECT/JOIN/GROUP BY queries, simple indexing, and creating ER diagrams for case studies.</div>
+                        </div>             <div class="skill-bar" aria-hidden="true"><div class="skill-fill" data-fill="75"></div></div>
+                   </li>
+                   <li class="skill-item">
+                        <div class="skill-meta">
+                            <div class="skill-name">HTML & CSS</div>             <div class="skill-desc">Semantic HTML, responsive layouts with Flexbox/Grid, accessible forms and styling, and building simple web pages like this e-portfolio.</div>
+                        </div>
+                        <div class="skill-bar" aria-hidden="true"><div class="skill-fill" data-fill="85"></div></div>
+                    </li>
+               </ul>
+
+                <p class="muted small">Tip: These short descriptions are examples — feel free to edit the wording or the proficiency levels (the bars) to match your real experience.</p>
+                <button id="announce-skills" aria-label="Announce skills" style="margin-top:10px;padding:8px 10px;border-radius:6px;background:var(--accent);color:white;border:none;cursor:pointer">Tell visitors about my skills</button>
+             </div>
+
+       </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p><strong>Address:</strong> 20 Sai Shan Road, Tsing Yi, Hong Kong</p>
+            <p><strong>Email:</strong> laujamly@gmail.com</p>
+            <p><strong>Phone:</strong> +852 55437081</p>
+
+
+        </section>
+
+
+    </main>
+
+    <footer>
+        &copy; 2026 Lau Hin Yau — Preparatory E-portfolio • Submission Date: 11th March 2026
+    </footer>
+
+    <script>
+        // Simple in-page navigation highlighting and smooth scroll
+        document.querySelectorAll('a.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const id = link.getAttribute('href').substring(1);
+                const el = document.getElementById(id);
+                if(el){ el.scrollIntoView({behavior:'smooth',block:'start'});
+                }
+                document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+        // Set Home active on load
+        document.addEventListener('DOMContentLoaded', ()=>{
+            const first = document.querySelector('nav a.nav-link');
+            if(first) first.classList.add('active');
+
+            // Animate skill bars in Life Learning section
+            document.querySelectorAll('.skill-fill').forEach(el => {
+                const pct = parseInt(el.getAttribute('data-fill') || '0', 10);
+                // small timeout so transition is visible after page paint
+                setTimeout(() => { el.style.width = pct + '%'; }, 120);
+            });
+        });
++
++        // Announce skills: build a short message from the skill list and speak it (also shows an alert)
++        (function(){
++            const announceBtn = document.getElementById('announce-skills');
++            if(!announceBtn) return;
++            announceBtn.addEventListener('click', ()=>{
++                const items = Array.from(document.querySelectorAll('.skill-item'));
++                if(items.length === 0){
++                    alert('No skills found.');
++                    return;
++                }
++                const parts = items.map(it => {
++                    const name = it.querySelector('.skill-name')?.textContent?.trim() || '';
++                    const desc = it.querySelector('.skill-desc')?.textContent?.trim() || '';
++                    return name ? `${name}: ${desc}` : desc;
++                });
++                const message = 'I have learned the following technologies: ' + parts.join('. ');
++                // show message in a simple alert so screen readers also get the text
++                alert(message);
++                // speak the message if supported
++                if('speechSynthesis' in window){
++                    try{
++                        const utter = new SpeechSynthesisUtterance(message);
++                        utter.rate = 1;
++                        speechSynthesis.cancel();
++                        speechSynthesis.speak(utter);
++                    }catch(e){
++                        // ignore speech errors
++                        console.warn('Speech failed', e);
++                    }
++                }
++            });
++        })();
+     </script>
+ </body>
+ </html>
